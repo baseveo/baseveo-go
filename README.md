@@ -106,10 +106,10 @@ slog.ErrorContext(request.Context(), "request failed", "error", err) // carries 
 
 ## Using it from a service
 
-Services vendor the module (`vendor/` committed): their Docker images build without downloading it. To update the dependency:
+Services use it like any other Go module: `go.mod` fixes its version and `go.sum` its hash. To update the dependency:
 
 ```bash
-go get github.com/baseveo/baseveo-go@latest && go mod tidy && go mod vendor
+go get github.com/baseveo/baseveo-go@latest && go mod tidy
 ```
 
 The module exists for Baseveo's own services: it makes no compatibility promise to other programs.
